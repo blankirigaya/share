@@ -1,0 +1,930 @@
+[
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "auth": "public",
+    "request": "{ email, password }",
+    "response": "AuthResponse"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "auth": "public",
+    "request": "{ name, email, password }",
+    "response": "AuthResponse"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/oauth/:provider",
+    "auth": "public",
+    "request": "{ code } (Google/GitHub); current web demo sends { mock: true }",
+    "response": "AuthResponse"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/guest",
+    "auth": "public",
+    "request": "{ name?, email? }",
+    "response": "AuthResponse (kind: guest)"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/guest/claim",
+    "auth": "guest",
+    "request": "{ name, email, password }",
+    "response": "AuthResponse"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/refresh",
+    "auth": "public (refresh token)",
+    "request": "{ refreshToken }",
+    "response": "AuthResponse"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/logout",
+    "auth": "user/guest",
+    "request": "{}",
+    "response": "{ ok: true }"
+  },
+  {
+    "method": "GET",
+    "path": "/me",
+    "auth": "user/guest",
+    "request": "—",
+    "response": "AppUser"
+  },
+  {
+    "method": "PATCH",
+    "path": "/me",
+    "auth": "user",
+    "request": "{ name?, email? }",
+    "response": "AppUser"
+  },
+  {
+    "method": "GET",
+    "path": "/me/access-context",
+    "auth": "user/guest",
+    "request": "—",
+    "response": "AccessContext"
+  },
+  {
+    "method": "GET",
+    "path": "/config",
+    "auth": "public",
+    "request": "—",
+    "response": "AppConfig"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/verify-email",
+    "auth": "public",
+    "request": "",
+    "response": "",
+    "notes": "verify email token"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/forgot-password",
+    "auth": "public",
+    "request": "",
+    "response": "",
+    "notes": "send reset email"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/reset-password",
+    "auth": "public",
+    "request": "",
+    "response": "",
+    "notes": "consume reset token"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/oauth/:provider/callback",
+    "auth": "public",
+    "request": "",
+    "response": "",
+    "notes": "server-side OAuth callback if not using PKCE from client"
+  },
+  {
+    "method": "GET",
+    "path": "/public/events",
+    "auth": "public",
+    "request": "search?, category?, featured?; hide DRAFT, CANCELLED, COMPLETED; sort featured then startsAt",
+    "response": "Paginated<EventSummary>"
+  },
+  {
+    "method": "GET",
+    "path": "/public/events/:slug",
+    "auth": "public",
+    "request": "hide DRAFT/CANCELLED; 404 otherwise",
+    "response": "EventDetail"
+  },
+  {
+    "method": "GET",
+    "path": "/public/events/:slug/registration-form",
+    "auth": "public",
+    "request": "current fields, consent, mode, guest policy",
+    "response": "RegistrationForm"
+  },
+  {
+    "method": "POST",
+    "path": "/public/events/:slug/registrations",
+    "auth": "guest/user, Idem",
+    "request": "{ answers: Record<string, string | boolean> }",
+    "response": "RegistrationResult"
+  },
+  {
+    "method": "GET",
+    "path": "/public/events/:slug/workshops",
+    "auth": "public",
+    "request": "published workshops",
+    "response": "Workshop[]"
+  },
+  {
+    "method": "POST",
+    "path": "/public/events/:slug/workshops/:workshopId/register",
+    "auth": "guest/user, Idem",
+    "request": "must already have a confirmed event registration",
+    "response": "SessionRegistration"
+  },
+  {
+    "method": "POST",
+    "path": "/public/events/:slug/waitlist",
+    "auth": "guest/user, Idem",
+    "request": "{ name, email }",
+    "response": "WaitlistEntry"
+  },
+  {
+    "method": "GET",
+    "path": "/public/events/:slug/speaker-form",
+    "auth": "public",
+    "request": "enabled form only",
+    "response": "SpeakerFormConfig"
+  },
+  {
+    "method": "POST",
+    "path": "/public/events/:slug/speaker-applications",
+    "auth": "public",
+    "request": "{ name, email, phone?, company?, role?, topic, format, bio?, website?, linkedin? }",
+    "response": "SpeakerApplication"
+  },
+  {
+    "method": "GET",
+    "path": "/public/events/:slug/sponsors",
+    "auth": "public",
+    "request": "confirmed/active partners only",
+    "response": "Sponsor[]"
+  },
+  {
+    "method": "GET",
+    "path": "/public/events/:slug/sponsor-form",
+    "auth": "public",
+    "request": "enabled form only",
+    "response": "SponsorFormConfig"
+  },
+  {
+    "method": "POST",
+    "path": "/public/events/:slug/sponsor-applications",
+    "auth": "public",
+    "request": "{ company, contactName, email, phone?, website?, description?, budget? }",
+    "response": "SponsorApplication"
+  },
+  {
+    "method": "GET",
+    "path": "/public/certificates/verify/:token",
+    "auth": "public",
+    "request": "verification token",
+    "response": "Certificate"
+  },
+  {
+    "method": "GET",
+    "path": "/me/registrations",
+    "auth": "guest/user",
+    "request": "—",
+    "response": "Paginated<Registration>"
+  },
+  {
+    "method": "GET",
+    "path": "/me/registrations/:registrationId",
+    "auth": "guest/user",
+    "request": "—",
+    "response": "Registration"
+  },
+  {
+    "method": "POST",
+    "path": "/me/registrations/:registrationId/cancel",
+    "auth": "guest/user",
+    "request": "{}; release capacity; void ticket; refund if paid",
+    "response": "Registration"
+  },
+  {
+    "method": "GET",
+    "path": "/me/tickets",
+    "auth": "guest/user",
+    "request": "—",
+    "response": "Paginated<Ticket>"
+  },
+  {
+    "method": "GET",
+    "path": "/me/tickets/:ticketId",
+    "auth": "guest/user",
+    "request": "owner only",
+    "response": "Ticket"
+  },
+  {
+    "method": "GET",
+    "path": "/me/notifications",
+    "auth": "guest/user",
+    "request": "—",
+    "response": "Paginated<NotificationItem>"
+  },
+  {
+    "method": "PATCH",
+    "path": "/me/notifications/:notificationId/read",
+    "auth": "guest/user",
+    "request": "{}",
+    "response": "NotificationItem"
+  },
+  {
+    "method": "GET",
+    "path": "/me/certificates",
+    "auth": "user",
+    "request": "—",
+    "response": "Paginated<Certificate>"
+  },
+  {
+    "method": "GET",
+    "path": "/organisations",
+    "auth": "user",
+    "request": "organisations the user can access",
+    "response": "OrganisationSummary[]"
+  },
+  {
+    "method": "POST",
+    "path": "/organisations",
+    "auth": "user",
+    "request": "{ name, description }; creator becomes owner",
+    "response": "OrganisationSummary"
+  },
+  {
+    "method": "GET",
+    "path": "/organisations/:organisationId",
+    "auth": "org:organisation.view or organisation.manage",
+    "request": "—",
+    "response": "OrganisationDetail"
+  },
+  {
+    "method": "GET",
+    "path": "/organisations/:organisationId/members",
+    "auth": "org:organisation.view or member.manage",
+    "request": "—",
+    "response": "Paginated<Member>"
+  },
+  {
+    "method": "POST",
+    "path": "/organisations/:organisationId/members",
+    "auth": "org:member.manage or organisation.manage",
+    "request": "{ name, email, role }; send invitation",
+    "response": "{ id }"
+  },
+  {
+    "method": "GET",
+    "path": "/organisations/:organisationId/events",
+    "auth": "org:organisation.view or organisation.manage",
+    "request": "—",
+    "response": "Paginated<EventSummary>"
+  },
+  {
+    "method": "POST",
+    "path": "/organisations/:organisationId/events",
+    "auth": "org:organisation.manage or event.manage",
+    "request": "event draft fields",
+    "response": "EventDetail"
+  },
+  {
+    "method": "GET",
+    "path": "/organisations/:organisationId/event-templates",
+    "auth": "org:organisation.manage or event.manage",
+    "request": "—",
+    "response": "EventTemplate[]"
+  },
+  {
+    "method": "POST",
+    "path": "/organisations/:organisationId/event-templates",
+    "auth": "org:organisation.manage or event.manage",
+    "request": "{ name, description }",
+    "response": "EventTemplate"
+  },
+  {
+    "method": "GET",
+    "path": "/organisations/:organisationId/domains",
+    "auth": "org:organisation.manage",
+    "request": "—",
+    "response": "CustomDomain[]"
+  },
+  {
+    "method": "POST",
+    "path": "/organisations/:organisationId/domains",
+    "auth": "org:organisation.manage",
+    "request": "{ domain }; return DNS record",
+    "response": "CustomDomain"
+  },
+  {
+    "method": "POST",
+    "path": "/organisations/:organisationId/domains/:domainId/verify",
+    "auth": "org:organisation.manage",
+    "request": "{}; check DNS",
+    "response": "CustomDomain"
+  },
+  {
+    "method": "GET",
+    "path": "/organisations/:organisationId/localisation",
+    "auth": "org:organisation.manage",
+    "request": "—",
+    "response": "LocalisationSettings"
+  },
+  {
+    "method": "PATCH",
+    "path": "/organisations/:organisationId/localisation",
+    "auth": "org:organisation.manage",
+    "request": "Partial<LocalisationSettings>",
+    "response": "LocalisationSettings"
+  },
+  {
+    "method": "GET",
+    "path": "/organisations/:organisationId/api-keys",
+    "auth": "org:organisation.manage",
+    "request": "—",
+    "response": "ApiKey[]"
+  },
+  {
+    "method": "POST",
+    "path": "/organisations/:organisationId/api-keys",
+    "auth": "org:organisation.manage",
+    "request": "{ name, scopes }; return secret once",
+    "response": "ApiKey & { secret }"
+  },
+  {
+    "method": "DELETE",
+    "path": "/organisations/:organisationId/api-keys/:keyId",
+    "auth": "org:organisation.manage",
+    "request": "revoke",
+    "response": "ApiKey"
+  },
+  {
+    "method": "GET",
+    "path": "/organisations/:organisationId/audit",
+    "auth": "org:organisation.manage or organisation.view",
+    "request": "—",
+    "response": "AuditLog[]"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId",
+    "auth": "event:event.view, event.manage, checkin.manage, or checkin.scan",
+    "request": "organiser event detail",
+    "response": "EventDetail"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/publish",
+    "auth": "event:event.manage or event.publish",
+    "request": "{}; validate page/registration readiness",
+    "response": "EventDetail"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/cancel",
+    "auth": "event:event.manage or event.publish",
+    "request": "{}; cancel + notify; refund policy",
+    "response": "EventDetail"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/settings",
+    "auth": "event:event.manage",
+    "request": "—",
+    "response": "EventSettings"
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/:eventId/settings",
+    "auth": "event:event.manage",
+    "request": "Partial<EventSettings>",
+    "response": "EventSettings"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/website",
+    "auth": "event:event.manage",
+    "request": "—",
+    "response": "EventWebsiteConfig"
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/:eventId/website",
+    "auth": "event:event.manage",
+    "request": "EventWebsiteConfig",
+    "response": "EventWebsiteConfig"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/registration-form",
+    "auth": "event:event.manage",
+    "request": "—",
+    "response": "RegistrationForm"
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/:eventId/registration-form",
+    "auth": "event:event.manage",
+    "request": "{ fields, consentLabel }",
+    "response": "RegistrationForm"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/attendees",
+    "auth": "event:attendee.view, checkin.manage, or checkin.scan",
+    "request": "search?, status?, checkInStatus?, category?, limit",
+    "response": "Paginated<Attendee>"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/attendees/:registrationId",
+    "auth": "event:attendee.view, checkin.manage, or checkin.scan",
+    "request": "—",
+    "response": "Attendee"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/attendees/:registrationId/notes",
+    "auth": "event:attendee.note or attendee.view",
+    "request": "{ body }",
+    "response": "Attendee"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/attendees/bulk",
+    "auth": "event:registration.manage or event.manage, Idem",
+    "request": "{ registrationIds: string[], action: \"approve\" | \"reject\" | \"cancel\" }",
+    "response": "{ results: { registrationId, success, message }[] }"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/attendees/export",
+    "auth": "event:attendee.export or event.manage, Idem",
+    "request": "{}",
+    "response": "{ id, status, rowCount, downloadUrl }"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/registrations/:registrationId/approve",
+    "auth": "event:registration.manage or event.manage, Idem",
+    "request": "{}; issue ticket",
+    "response": "{ id }"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/registrations/:registrationId/reject",
+    "auth": "event:registration.manage or event.manage, Idem",
+    "request": "{}; notify",
+    "response": "{ id }"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/ticket-types",
+    "auth": "event:ticket.view or event.manage",
+    "request": "—",
+    "response": "TicketType[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/ticket-types",
+    "auth": "event:event.manage",
+    "request": "Partial<TicketType>",
+    "response": "TicketType"
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/:eventId/ticket-types/:ticketTypeId",
+    "auth": "event:event.manage",
+    "request": "{ isActive } (extendable)",
+    "response": "TicketType"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/tickets",
+    "auth": "event:ticket.view or event.manage",
+    "request": "—",
+    "response": "Ticket[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/tickets/:ticketId/revoke",
+    "auth": "event:ticket.revoke or event.manage",
+    "request": "{}; audit; notify",
+    "response": "Ticket"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/tickets/:ticketId/reissue",
+    "auth": "event:ticket.reissue or event.manage",
+    "request": "{}; new QR token, old invalid",
+    "response": "Ticket"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/orders",
+    "auth": "event:ticket.view or event.manage",
+    "request": "—",
+    "response": "Order[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/orders/:orderId/refund",
+    "auth": "event:event.manage",
+    "request": "{}; provider refund; void tickets",
+    "response": "Order"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/discounts",
+    "auth": "event:event.manage",
+    "request": "—",
+    "response": "DiscountCode[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/discounts",
+    "auth": "event:event.manage",
+    "request": "Partial<DiscountCode>",
+    "response": "DiscountCode"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/discounts/volunteers",
+    "auth": "event:event.manage",
+    "request": "{}; one assigned code per volunteer with an email",
+    "response": "{ created: DiscountCode[], skipped: number }"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/waitlist",
+    "auth": "event:registration.manage or event.manage",
+    "request": "—",
+    "response": "WaitlistEntry[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/waitlist/:entryId/promote",
+    "auth": "event:registration.manage or event.manage, Idem",
+    "request": "{}; create registration/ticket, send offer",
+    "response": "WaitlistEntry"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/checkins/summary",
+    "auth": "event:checkin.manage or checkin.scan",
+    "request": "poll every 15s",
+    "response": "CheckInSummary"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/checkins",
+    "auth": "event:checkin.scan or checkin.manage, Idem",
+    "request": "{ token, accessPoint }",
+    "response": "CheckInResult"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/checkins/manual",
+    "auth": "event:checkin.manage or checkin.scan, Idem",
+    "request": "{ registrationId }",
+    "response": "CheckInResult"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/checkin-manifest",
+    "auth": "event:checkin.manage or event.manage",
+    "request": "offline manifest",
+    "response": "OfflineCheckInManifest"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/analytics/summary",
+    "auth": "event:analytics.view",
+    "request": "",
+    "response": "AnalyticsSummary"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/agenda",
+    "auth": "event:event.manage or agenda.manage",
+    "request": "{ title, description, startAt, endAt, track, room }",
+    "response": "{ id } / AgendaSession"
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/:eventId/agenda/:sessionId",
+    "auth": "event:event.manage or agenda.manage",
+    "request": "{ title?, description?, startAt?, endAt?, track?, room? }; drag/drop/resize adjusts time and track",
+    "response": "AgendaSession"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/speakers",
+    "auth": "event:event.manage or speaker.manage",
+    "request": "{ name, role, company, bio }",
+    "response": "SpeakerSummary"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/speaker-form",
+    "auth": "event:event.manage or speaker.manage",
+    "request": "?",
+    "response": "SpeakerFormConfig"
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/:eventId/speaker-form",
+    "auth": "event:event.manage or speaker.manage",
+    "request": "{ enabled?, headline?, description?, deadline?, tracks? }",
+    "response": "SpeakerFormConfig"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/speaker-applications",
+    "auth": "event:event.manage or speaker.manage",
+    "request": "?",
+    "response": "SpeakerApplication[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/speaker-applications/:applicationId/approve",
+    "auth": "event:event.manage or speaker.manage",
+    "request": "{}; creates line-up speaker",
+    "response": "SpeakerApplication"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/speaker-applications/:applicationId/invite",
+    "auth": "event:event.manage or speaker.manage",
+    "request": "{}; sends invite email",
+    "response": "SpeakerApplication"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/speaker-applications/:applicationId/decline",
+    "auth": "event:event.manage or speaker.manage",
+    "request": "{}",
+    "response": "SpeakerApplication"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/workshops",
+    "auth": "event:event.manage or agenda.manage",
+    "request": "—",
+    "response": "Workshop[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/workshops",
+    "auth": "event:event.manage or agenda.manage",
+    "request": "Partial<Workshop>",
+    "response": "Workshop"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/session-registrations",
+    "auth": "event:event.manage or agenda.manage",
+    "request": "—",
+    "response": "SessionRegistration[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/workshops/:workshopId/register",
+    "auth": "event:event.manage or agenda.manage, Idem",
+    "request": "{ workshopId, registrationId, attendeeName }",
+    "response": "SessionRegistration"
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/:eventId/session-registrations/:sessionRegistrationId",
+    "auth": "event:event.manage or agenda.manage",
+    "request": "{ status }",
+    "response": "SessionRegistration"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/sponsor-tiers",
+    "auth": "event:event.manage",
+    "request": "sorted by displayOrder",
+    "response": "SponsorTier[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/sponsor-tiers",
+    "auth": "event:event.manage",
+    "request": "Partial<SponsorTier>",
+    "response": "SponsorTier"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/sponsors",
+    "auth": "event:event.manage",
+    "request": "—",
+    "response": "Sponsor[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/sponsors",
+    "auth": "event:event.manage",
+    "request": "Partial<Sponsor>",
+    "response": "Sponsor"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/sponsor-form",
+    "auth": "event:event.manage",
+    "request": "?",
+    "response": "SponsorFormConfig"
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/:eventId/sponsor-form",
+    "auth": "event:event.manage",
+    "request": "{ enabled?, headline?, description?, deadline? }",
+    "response": "SponsorFormConfig"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/sponsor-applications",
+    "auth": "event:event.manage",
+    "request": "?",
+    "response": "SponsorApplication[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/sponsor-applications/:applicationId/approve",
+    "auth": "event:event.manage",
+    "request": "{}; creates sponsor record",
+    "response": "SponsorApplication"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/sponsor-applications/:applicationId/invite",
+    "auth": "event:event.manage",
+    "request": "{}; sends invite email",
+    "response": "SponsorApplication"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/sponsor-applications/:applicationId/decline",
+    "auth": "event:event.manage",
+    "request": "{}",
+    "response": "SponsorApplication"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/registry",
+    "auth": "event:event.manage or analytics.view or registration.view",
+    "request": "?",
+    "response": "RegistrySummary"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/sponsors/analytics",
+    "auth": "event:event.manage",
+    "request": "—",
+    "response": "SponsorAnalytics[]"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/volunteers",
+    "auth": "event:event.manage",
+    "request": "computed task counts",
+    "response": "Volunteer[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/volunteers",
+    "auth": "event:event.manage",
+    "request": "Partial<Volunteer>",
+    "response": "Volunteer"
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/:eventId/volunteers/:volunteerId",
+    "auth": "event:event.manage",
+    "request": "{ role?, status?, shiftId?, name?, email?, phone? }",
+    "response": "Volunteer"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/volunteer-shifts",
+    "auth": "event:event.manage",
+    "request": "assignedCount computed",
+    "response": "VolunteerShift[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/volunteer-shifts",
+    "auth": "event:event.manage",
+    "request": "Partial<VolunteerShift>",
+    "response": "VolunteerShift"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/volunteer-tasks",
+    "auth": "event:event.manage",
+    "request": "—",
+    "response": "VolunteerTask[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/volunteer-tasks",
+    "auth": "event:event.manage",
+    "request": "{ title, assignedTo?, dueAt? }",
+    "response": "VolunteerTask"
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/:eventId/volunteer-tasks/:taskId",
+    "auth": "event:event.manage",
+    "request": "{ title?, assignedTo?, status?, dueAt? }",
+    "response": "VolunteerTask"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/communications",
+    "auth": "event:event.manage or communication.send",
+    "request": "—",
+    "response": "Communication[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/communications",
+    "auth": "event:communication.send or event.manage, Idem",
+    "request": "Partial<Communication>",
+    "response": "Communication"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/certificate-templates",
+    "auth": "event:event.manage or certificate.issue",
+    "request": "—",
+    "response": "CertificateTemplate[]"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/certificates",
+    "auth": "event:event.manage or certificate.issue",
+    "request": "—",
+    "response": "Certificate[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/certificates/:certificateId/revoke",
+    "auth": "event:certificate.issue or event.manage",
+    "request": "{}",
+    "response": "Certificate"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/certificate-jobs",
+    "auth": "event:certificate.issue or event.manage",
+    "request": "—",
+    "response": "CertificateIssueJob[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/certificates/generate",
+    "auth": "event:certificate.issue or event.manage, Idem",
+    "request": "{ templateId, audience }",
+    "response": "CertificateIssueJob"
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/badge-jobs",
+    "auth": "event:event.manage or checkin.manage",
+    "request": "—",
+    "response": "BadgePrintJob[]"
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/badge-jobs",
+    "auth": "event:event.manage or checkin.manage",
+    "request": "{ printer, total }",
+    "response": "BadgePrintJob"
+  },
+  {
+    "method": "GET",
+    "path": "/me/events",
+    "auth": "user",
+    "request": "",
+    "response": "EventAccess[] (same as access context events)"
+  }
+]
